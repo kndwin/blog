@@ -52,30 +52,10 @@ jobs: true
 ## Projects {#projects}
 
 <div class="job">
-  <div class="job-head"><span class="logo logo-mono" aria-hidden="true">e</span><h3>effect-workflow-lambda</h3><div class="role">Open source</div><div class="dates">Aug 2026</div><p class="refs"><a href="https://github.com/sucasa-finance/effect-workflow-lambda">code</a></p></div>
-  <div class="job-body"><p>A durable workflow runtime for Effect on AWS Lambda with pluggable MySQL, Postgres and Redis persistence, developed with the Effect core team. It runs Skip's production document pipeline.</p></div>
+  <div class="job-head"><img class="logo" src="/logos/weft.svg" alt="" width="40" height="40" /><h3>Weft</h3><div class="role">Open source · design system</div><div class="dates">Nov 2026</div><p class="refs"><a href="https://weft.kndwin.dev">link</a><a href="https://github.com/kndwin/weft">code</a></p></div>
+  <div class="job-body"><p>A themeable design system for <code>@effect/ui-kit</code>. Like shadcn, you copy the components into your app and own them; styles are typed TypeScript, compiled to static CSS at build time by an Effect CSS engine, and a CLI installs components and starts themes.</p></div>
 </div>
 <div class="job">
   <div class="job-head"><img class="logo" src="/logos/cave.png" alt="" width="40" height="40" /><h3>Cave</h3><div class="role">Founder · local-first</div><div class="dates">2026</div><p class="refs"><a href="https://getcave.ai">link</a></p></div>
   <div class="job-body"><p>Real-time collaborative messaging with channels, threads, task boards and AI agents across web, desktop and mobile, built local-first on client-side SQLite.</p></div>
-</div>
-<div class="job">
-  <div class="job-head"><span class="logo logo-mono" aria-hidden="true">H</span><h3>Hayom</h3><div class="role">Local-first</div><div class="dates">Jul 2024</div><p class="refs"><a href="https://hayom.pages.dev/">link</a><a href="https://github.com/kndwin/hayom">code</a></p></div>
-  <div class="job-body"><p>A sync-first task manager on the Evolu sync engine, with keyboard shortcuts driven by <code>xstate/store</code>.</p></div>
-</div>
-<div class="job">
-  <div class="job-head"><span class="logo logo-mono" aria-hidden="true">L</span><h3>Linear clone</h3><div class="role">Local-first</div><div class="dates">Sep 2022</div><p class="refs"><a href="https://linear-clone-with-dexiejs.vercel.app">link</a><a href="https://github.com/kndwin/solaces">code</a></p></div>
-  <div class="job-body"><p>An issue tracker on a browser-local database, with reads and writes under 100 ms and no network round trips.</p></div>
-</div>
-<div class="job">
-  <div class="job-head"><span class="logo logo-mono" aria-hidden="true">R</span><h3>Real-time retro</h3><div class="role">Distributed</div><div class="dates">Mar 2022</div><p class="refs"><a href="https://teamstro.vercel.app">link</a><a href="https://github.com/kndwin/teamstro">code</a></p></div>
-  <div class="job-body"><p>A team retrospective board using Ably pub/sub, with leader-follower sync between browsers.</p></div>
-</div>
-<div class="job">
-  <div class="job-head"><span class="logo logo-mono" aria-hidden="true">P</span><h3>PDF highlighter</h3><div class="role">Tool</div><div class="dates">Apr 2022</div><p class="refs"><a href="https://higher-up.vercel.app">link</a><a href="https://github.com/kndwin/higher">code</a></p></div>
-  <div class="job-body"><p>A PDF annotator on <code>pdf.js</code> with a recursive, drag-and-drop file tree.</p></div>
-</div>
-<div class="job">
-  <div class="job-head"><span class="logo logo-mono" aria-hidden="true">+</span><h3>Contributions</h3><div class="role">Open source</div><div class="dates">Dec 2023 – Aug 2025</div><p class="refs"><a href="https://github.com/honojs/website/pull/203">hono</a><a href="https://github.com/NangoHQ/nango/pull/2622">nango</a><a href="https://github.com/avitorio/outstatic/pull/169">outstatic</a><a href="https://github.com/borabaloglu/cmdk-base/pull/3">cmdk-base</a></p></div>
-  <div class="job-body"><p>Fixes and documentation for Hono, Nango, Outstatic and cmdk-base.</p></div>
 </div>

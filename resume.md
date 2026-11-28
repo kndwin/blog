@@ -243,23 +243,10 @@ aside: false
 - Local-first architecture using TanStack Electric with client-side SQLite, backed by a Drizzle/Postgres API built on Effect.
 - Cloudflare and Railway infrastructure with GitHub Actions CI/CD, shared web/Electron/mobile packages, and deterministic scene-based QA for seeded environments.
 
-### Hayom
-- Link: [Hayom](https://hayom.pages.dev/) - Source: [GitHub - Linear clone](https://github.com/kndwin/hayom)
-- Used Evolu for sync engine layer.
-- Utilized `xstate/store` for efficient keyboard shortcut handling.
-### Linear Clone
-- Link: [Linear clone](https://linear-clone-with-dexiejs.vercel.app) - Source: [GitHub - Linear clone](https://github.com/kndwin/solaces)
-- Implemented browser-based database technology with <100ms write and read speeds (eliminating network round trips).
-- Utilized `xstate`  for efficient keyboard shortcut handling.
-
-### Real-time Retro
-- Link: [Real-time retro](https://teamstro.vercel.app) - Source: [GitHub - Real-time retro](https://github.com/kndwin/teamstro)
-- Implemented a pub/sub architecture using Ably and established a leader-follower distributed network between browsers.
-
-### PDF Highlighter
-- Link: [PDF highlighter](https://higher-up.vercel.app) - Source: [GitHub - PDF highlighter](https://github.com/kndwin/higher)
-- Developed a recursive file structure with drag-and-drop functionality using dnd-kit.
-- Implemented a PDF annotator using `pdf.js`.
+### Weft — Author (Nov 2026)
+- Link: [weft.kndwin.dev](https://weft.kndwin.dev) - Source: [GitHub - Weft](https://github.com/kndwin/weft)
+- A themeable, shadcn-style design system for `@effect/ui-kit`: components are copied into your app and styled against a token contract that themes fill in.
+- Styles are typed TypeScript compiled to static CSS at build time by a custom Effect CSS engine (Vite plugin), with a CLI for installing components and starting themes.
 
 <p class="colophon">This page started as <code>git log --author="$(git config user.name)" --since="1 year ago"</code> across the repos I work in, summarised with an LLM (Claude / Gemini), then edited by hand. Fig. 1 is drawn in the style of <a href="https://github.com/wheresryan22/anatomy">Anatomy</a>.</p>
 
