@@ -9,50 +9,6 @@ sidebar: false
 aside: false
 ---
 
-<header class="hero">
-  <p class="lede">degenerate driven development</p>
-  <div class="tokens">
-    <span><b>Focus</b>Product engineering · AI systems · platform &amp; infrastructure</span>
-    <span><b>Domains</b>Fintech · AI analytics · property · enterprise</span>
-    <span><b>Stack</b>TypeScript · React · Effect · AWS</span>
-  </div>
-</header>
-
-## Speaking
-
-<div class="talks">
-  <article class="talk">
-    <img src="./assets/aiei-sydney-talk.png" alt="Speaker card: How we introduced LLMs into credit decisioning, AI Engineer Sydney" />
-    <div class="b">
-      <span class="meta"><span class="pill">Upcoming</span>Dec 2026 · AI Engineer Sydney, Web Directions</span>
-      <span class="t">How we introduced LLMs into credit decisioning (safely)</span>
-      <span class="tl"><a href="https://webdirections.org/ai-engineer/speakers/kevin-nguyen/">Speaker page</a><span>Slides pending</span></span>
-    </div>
-  </article>
-  <article class="talk">
-    <img src="./assets/aws-talk.jpeg" alt="AWS Startup Dev Day Sydney 2025 banner" />
-    <div class="b">
-      <span class="meta">Sep 2025 · AWS Startup Dev Day Sydney</span>
-      <span class="t">Real-time analytics with Sauce AI and ClickHouse</span>
-      <span class="tl"><a href="https://startups.aws.com/events/aws-startup-dev-day-sydney-2025">Event</a><a href="https://docs.google.com/presentation/d/1G-uBXJaQa7yHk3tR47r79eQzaFjiIALdUDl8JBmm_H4/edit?usp=sharing">Slides</a><span>Co-presented with ClickHouse</span></span>
-    </div>
-  </article>
-</div>
-
-<ul class="talk-list">
-  <li><span>Agentic coding workflows and codebase design for AI agents — Codex For Founders Sydney · <a href="https://luma.com/mlai-nrn7">Event</a> · <a href="https://demo.getcave.ai/s/agentic-codebase-todo">Slides</a></span><span class="d">Jun 2026</span></li>
-</ul>
-
-## Toolbox
-
-<div class="toolbox"></div>
-
-- **Frontend** React 19, TypeScript, Next.js, Vite, TanStack Router, Tailwind CSS, shadcn/ui, Apollo Client, pdf.js, Web Extensions (WXT)
-- **Backend** Node.js, Bun, Python, Effect 4 & Effect Schema, Drizzle, Prisma, Postgres, MySQL, ClickHouse, Redis, DuckDB, GraphQL, BullMQ
-- **Cloud** AWS (Lambda, ECS, SQS, EventBridge, CloudFront, RDS, S3, WAF, PrivateLink), CDK, Serverless, Pulumi, LocalStack, Kubernetes, Vercel, Railway, Cloudflare
-- **AI & data** Claude, Gemini, Extend AI, OpenAI, OpenRouter, Bedrock · LLM evals, shadow mode, backtesting, entity resolution, RAG, clustering, embeddings
-- **Ops & tooling** OpenTelemetry, Better Stack, Sentry, Grafana, GitHub Actions (OIDC), Blacksmith · Claude Code, Cursor, OpenCode, WebMCP, Nix, Vim, Tmux
-
 <!-- #region work -->
 ## Work experience
 
@@ -61,6 +17,19 @@ aside: false
 > A fintech lender. I work on its AI-assisted credit decisioning platform. [skiploans.com.au](https://skiploans.com.au)
 
 <!-- stack: typescript effect react amazonwebservices -->
+
+<!-- pdf Sydney, Australia
+- Lead engineer on an AI-assisted credit decisioning platform, taking it from first build to business buy-in over eight months; authored the PRDs and am now onboarding two engineers. ~960 commits across two codebases in 2026.
+- Took 80+ automated decision rules from spec to production through shadow mode, per-rule feedback and stakeholder sign-off, with zero tolerance for false positives.
+- Designed a rules engine where AI can't silently decide: deterministic checks may pass on their own, anything an LLM reasoned about routes to human review, and every decision is persisted with its rule and calculator versions so it can be replayed exactly.
+- Built a multi-provider document extraction pipeline (Claude, Gemini, specialised OCR vendors) across 15+ document types, with ensemble consensus and schema-validated output on a durable workflow engine.
+- Built an LLM evaluation framework wired into CI and a backtesting CLI that engineers and coding agents use to measure every rule change against historical decisions.
+- Started and led the next-generation operator workspace (~130 commits): information requests, conditional approvals, escalation through authority levels, a multi-pane document viewer and a contract-first typed API.
+- Established the team's Effect standards in the production monolith, with a domain-driven layout and lint-enforced boundaries; open-sourced effect-workflow-lambda, developed with the Effect core team.
+- Replaced a coarse eligibility model with a finer geographic classification and integrated third-party identity verification into partner onboarding, both rolled out behind flags.
+- Automated production releases from labelled PRs, sped up CI with a Rust-based type checker, and removed long-lived cloud credentials with OIDC.
+- Built SAO, an internal platform for running many AI coding agents in parallel across repos, with session lifecycle, agent state detection, ticket sync and cost tracking.
+-->
 
 - **Drove an AI-assisted credit decisioning platform from first build to business buy-in** over eight months, authoring the PRDs and now onboarding two engineers to scale delivery.
 - **Took 80+ automated decision rules from spec to production** through shadow mode, per-rule feedback and stakeholder sign-off, with zero tolerance for false positives.
@@ -124,6 +93,15 @@ aside: false
 
 <!-- stack: typescript react python clickhouse amazonwebservices -->
 
+<!-- pdf Sydney, Australia
+- Led AWS infrastructure for production AI and analytics services with CDK, ECS, RDS, CloudFront, SQS, PrivateLink and Grafana, with environment-specific GitHub Actions pipelines.
+- Introduced ClickHouse as the analytics engine over PrivateLink, using materialized views to take analytical queries from minutes to seconds and off the primary Postgres database.
+- Removed a Kubernetes cluster and a vector database and replaced GPU-hosted models with hosted embedding APIs, cutting operational load and cost.
+- Reduced critical Postgres queries from over 60 seconds to under 5 through EXPLAIN-driven query, index and schema work, and added Redis caching and decoupled SQS ingestion.
+- Designed and built a multi-step research agent across backend, GraphQL API, Python ML services and frontend, with persistent AI-generated reports.
+- Upgraded the main app to React 19, shipped a personalised feed and bulk-action table views, and moved the browser extension to Manifest V3.
+-->
+
 - **Made analytics queries fast at scale** by introducing ClickHouse as the analytics engine end to end, taking heavy queries off the primary database.
 - **Removed two production systems** (a Kubernetes cluster and a vector database) by replacing them with simpler managed alternatives, cutting operational load and cost.
 - **Replaced GPU-hosted ML models with hosted embedding APIs**, right-sizing infrastructure and removing a heavy dependency chain.
@@ -153,6 +131,14 @@ aside: false
 
 <!-- stack: react expo typescript vite -->
 
+<!-- pdf Sydney, Australia
+- Delivered customer-facing web and mobile apps for a major Australian property group, including digital building access and a marketing site that generated $500K in converted leads.
+- Received Employee of the Quarter for shipping the mobile access features residents use to enter their building.
+- Cut React CI builds by 80% (about five minutes to one) by moving from Create React App to Vite and adopting Bun in GitHub Actions.
+- Reduced React Native upgrades from hours of manual diffing to a 10-second command by moving to Expo prebuilds.
+- Mentored engineers through their first PRs, wrote technical documentation, automated internal processes and started a company-wide hackathon.
+-->
+
 - Achieved "Employee of the Quarter" for delivering mobile of allowing users digital access through the app.
 - Led and implemented marketing website for a new building roll out, generating $500K in converted leads.
 - Improved upgrade efforts of mobile app by moving to Expo prebuilds, reducing upgrade migrations from hours of manual diff checking to an automated 10 seconds CLI command.
@@ -168,6 +154,11 @@ aside: false
 
 <!-- stack: react graphql prisma postgresql amazonwebservices -->
 
+<!-- pdf Sydney, Australia
+- Built backend services with Postgres, Prisma, Nexus, Apollo Server and GraphQL, with end-to-end tests in Cypress and CircleCI.
+- Designed real-time messaging with GraphQL subscriptions and Postgres pub/sub, and led the production Postgres migration to AWS.
+-->
+
 - Enhanced the front-end by developing reusable components using SASS and Apollo Client, resulting in improved code maintainability and enhanced user experience.
 - Implemented a robust backend infrastructure using Prisma, Nexus, and Apollo Server, ensuring seamless CRUD operations and optimal performance.
 - Established a comprehensive end-to-end testing framework using Cypress and integrated it with Circle CI, enabling automated testing on every branch push and enhancing code quality.
@@ -180,6 +171,10 @@ aside: false
 
 <!-- stack: amazonwebservices mysql apachekafka elasticsearch -->
 
+<!-- pdf Sydney, Australia
+- Diagnosed production issues for enterprise deployments across application and web servers, databases, Kafka, Elasticsearch, Linux, AWS and VPN networking.
+-->
+
 - Demonstrated expertise in supporting various components of the Appian stack, including application servers (Tomcat, JBoss), web servers (IIS, Apache), RDBMS (MySQL/Mariadb), Apache Kafka, Elasticsearch, and integrations with Appian.
 - Proficiently handled additional technologies such as AWS Cloud architecture, networking/VPN (IPsec), Linux (SSH/busybox tools), accessibility compliance (WCAG), and resource contention management (CPU/Memory/Threads).
 
@@ -190,6 +185,8 @@ aside: false
 > A Sydney town-planning firm. I'm building its geospatial platform for NSW property data. [patchplanning.com.au](https://patchplanning.com.au/)
 
 <!-- stack: effect postgresql react mapbox bun -->
+
+<!-- pdf-line geospatial platform for 3.3M+ NSW land parcels (Effect, PostGIS) -->
 
 - **Building a full-stack geospatial platform serving NSW cadastre (property parcel) data** — lot lookup API, Mapbox Vector Tile streaming, and an ArcGIS REST compatibility layer.
 - **Designed a zero-downtime snapshot sync flow** that imports ESRI FileGeoDatabase exports via GDAL into PostGIS staging tables, validates the snapshot, and atomically promotes it while existing API routes continue serving the previous data.
@@ -202,6 +199,8 @@ aside: false
 
 <!-- stack: expo react hono turso -->
 
+<!-- pdf-line mobile, web and backend for a startup (Expo, Hono, Turso) -->
+
 - Implemented POC with encryption using libsodium CHACHA20-POLY1305 and exposed through Expo Modules.
 - Building Auth, Mobile (Expo), Web app (react), back-end (HonoJS, Turso) for a new startup.
 
@@ -211,44 +210,41 @@ aside: false
 
 <!-- stack: nextdotjs nodedotjs amazonwebservices graphql -->
 
+<!-- pdf-line serverless Telegram price bot, financial charts and Web3 apps -->
+
 - Implemented a Telegram price bot using Node.js, AWS Gateway, AWS Lambda, and Serverless (SLS).
 - Developed PitStop, a Next.js application utilizing ethers.js and web3modal for future application efforts.
 - Built PitChart, a GraphQL-powered data visualization tool displaying OLHC data over time using react-financial-chart.
 
 <!-- #endregion work -->
 
-## Education and Certifications
+## Speaking & Writing
 
-### University of New South Wales (UNSW) - Bachelor of Engineering (Honours) / Commerce (2014 - 2020)
-- Major: Mechatronics and Information Systems (Credit average).
-- Honours thesis (Distinction): Integration of communication platforms across different operating systems.
+- **AI Engineer Sydney (Dec 2026):** ["How we introduced LLMs into credit decisioning (safely)"](https://webdirections.org/ai-engineer/speakers/kevin-nguyen/), a 25-minute talk on replayable decisions, human review and shadow-mode rollout.
+- **Codex for Founders Sydney (Jun 2026):** Agentic coding workflows and designing codebases for AI agents.
+- **AWS Startup Dev Day Sydney (Sep 2025):** Co-presented "Real-time analytics with Sauce AI and ClickHouse" with ClickHouse.
+- **Skip engineering blog (Mar 2026):** ["You should build your own agentic harness"](https://blog.skiploans.com.au/you-should-build-your-own-agentic-harness-db19fa16272b), practical principles for agent-friendly codebases.
 
-### Amazon Web Services
-- AWS Developer Associate Certification (Score: 905/1000)
+## Toolbox
 
+- **Frontend** React 19, TypeScript, Next.js, Vite, TanStack Router, Tailwind CSS, shadcn/ui, Expo
+- **Backend** Node.js, Bun, Python, Effect, Drizzle, Prisma, GraphQL, Hono, tRPC, BullMQ
+- **Data** Postgres, PostGIS, MySQL, ClickHouse, DuckDB, Redis, SQS, EventBridge
+- **Cloud** AWS (Lambda, ECS, RDS, SQS, S3, CloudFront, WAF, PrivateLink), CDK, Pulumi, Cloudflare, Railway, Vercel
+- **AI & data** Claude, Gemini, OpenAI, Bedrock, LLM evals, RAG, embeddings
+- **Operations** OpenTelemetry, Better Stack, Sentry, Grafana, CloudWatch, GitHub Actions (OIDC), LocalStack
 
-## Open source contributions and Blog
-- **["You should build your own agentic harness"](https://blog.skiploans.com.au/you-should-build-your-own-agentic-harness-db19fa16272b)** (Skip engineering blog, Mar 2026) — eleven practical principles for making codebases and workflows agent-friendly: operational frameworks like Effect, predictable code patterns, custom linting for architectural constraints, and session-type-aware model/token budgeting.
-- effect-workflow-lambda (Durable Effect workflows on AWS Lambda) - Author/maintainer, developed in collaboration with the Effect core team ([repo](https://github.com/sucasa-finance/effect-workflow-lambda))
-- Honojs (Lightweight Express) - docs: update typo and add warning to #url() to use absolute URL ([#203](https://github.com/honojs/website/pull/203))
-- Outstatic (Git-based CMS) - fix: author name check ([#169](https://github.com/avitorio/outstatic/pull/169))
-- borabaloglu/cmdk-base - [core] Update useId dependency ([#3](https://github.com/borabaloglu/cmdk-base/pull/3))
-- NangoHQ/nango - docs: update rate limit code snippet ([#3066](https://github.com/NangoHQ/nango/pull/3966))
-- NangoHQ/nango - fix: update error message for provider key missing ([#2622](https://github.com/NangoHQ/nango/pull/2622))
+## Projects & Open Source
 
-## Projects
-### Cave — Founder & Engineer (2026 - Current)
-- Link: [getcave.ai](https://getcave.ai)
-- Side project and stealth startup with an early user base, building real-time collaborative messaging with channels, threads, task boards, and AI agent integration across web, desktop (Electron), and mobile (React Native/Expo).
-- Local-first architecture using TanStack Electric with client-side SQLite, backed by a Drizzle/Postgres API built on Effect.
-- Cloudflare and Railway infrastructure with GitHub Actions CI/CD, shared web/Electron/mobile packages, and deterministic scene-based QA for seeded environments.
+- **[Weft](https://weft.kndwin.dev):** A themeable, shadcn-style design system for `@effect/ui-kit`, with styles written as typed TypeScript and compiled to static CSS at build time by a custom Effect CSS engine.
+- **[Cave](https://getcave.ai) (Founder):** Local-first collaborative messaging with AI agents across web, desktop and mobile, built on Electric, client-side SQLite, Effect and Postgres.
+- **[effect-workflow-lambda](https://github.com/sucasa-finance/effect-workflow-lambda):** Author of an open-source durable workflow runtime for Effect on AWS Lambda with MySQL, Postgres and Redis persistence, developed with the Effect core team.
+- **Contributions:** Fixes and documentation for [Hono](https://github.com/honojs/website/pull/203), [Nango](https://github.com/NangoHQ/nango/pull/2622), [Outstatic](https://github.com/avitorio/outstatic/pull/169) and [cmdk-base](https://github.com/borabaloglu/cmdk-base/pull/3).
 
-### Weft — Author (Nov 2026)
-- Link: [weft.kndwin.dev](https://weft.kndwin.dev) - Source: [GitHub - Weft](https://github.com/kndwin/weft)
-- A themeable, shadcn-style design system for `@effect/ui-kit`: components are copied into your app and styled against a token contract that themes fill in.
-- Styles are typed TypeScript compiled to static CSS at build time by a custom Effect CSS engine (Vite plugin), with a CLI for installing components and starting themes.
+## Education & Certification
 
-<p class="colophon">This page started as <code>git log --author="$(git config user.name)" --since="1 year ago"</code> across the repos I work in, summarised with an LLM (Claude / Gemini), then edited by hand. Fig. 1 is drawn in the style of <a href="https://github.com/wheresryan22/anatomy">Anatomy</a>.</p>
+- **University of New South Wales:** Bachelor of Engineering (Honours) / Bachelor of Commerce, 2014–2020. Majors in Mechatronics and Information Systems; honours thesis awarded a Distinction.
+- **AWS Certified Developer – Associate:** Score 905/1000.
 
 <footer class="hero">
   <div class="links">

@@ -1,9 +1,11 @@
 /**
  * Renders resume.md as a LaTeX PDF at public/kevin-nguyen-resume.pdf.
  *
- * The page is the source of truth: this reads the same markdown VitePress
- * renders (hero lede, talks, toolbox, jobs, groups) and emits a classic
- * one-column LaTeX resume, then compiles it with Tectonic.
+ * resume.md is the source. Its work region is also included on the landing
+ * page, so each job carries PDF-only bullets in a `<!-- pdf <location> -->`
+ * comment (or a `<!-- pdf-line -->` one-liner for contracts) that the site
+ * doesn't show. Everything outside that region is only used here. The script
+ * emits a classic one-column LaTeX resume and compiles it with Tectonic.
  *
  *   bun run resume:pdf      (needs `brew install tectonic`)
  */
@@ -39,13 +41,6 @@ const SPECIAL: Record<string, string> = {
 };
 const esc = (s: string) => s.replace(/[\\&%$#_{}~^<>→×≈]/g, (c) => SPECIAL[c]);
 
-const decode = (s: string) =>
-  s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
 
 /** Markdown inline (bold, code, links) -> LaTeX. */
 function inline(md: string): string {
@@ -64,49 +59,31 @@ function inline(md: string): string {
 }
 const quotes = (s: string) => s.replace(/(^|[\s(])"/g, "$1``").replace(/"/g, "''");
 
-/** Small HTML fragment (from the hero/talk markup) -> markdown-ish text. */
-const htmlText = (h: string) =>
-  decode(
-    h
-      .replace(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g, "[$2]($1)")
-      .replace(/<[^>]+>/g, "")
-      .replace(/\s+/g, " ")
-      .trim(),
-  );
 
 // ---------- extract the page ----------
-const lede = htmlText(src.match(/<p class="lede">([\s\S]*?)<\/p>/)![1]);
 const links = [...src.match(/<div class="links">([\s\S]*?)<\/div>/)![1].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
   .filter(([, href]) => !href.startsWith("javascript:") && !href.endsWith(".pdf"))
   .map(([, href, text]) => ({ href, text }));
 
-const talks = [...src.matchAll(/<article class="talk">([\s\S]*?)<\/article>/g)].map(([, a]) => {
-  const meta = htmlText(a.match(/<span class="meta">([\s\S]*?)<\/span>\s*<span class="t">/)![1]);
-  const title = htmlText(a.match(/<span class="t">([\s\S]*?)<\/span>/)![1]);
-  const tl = htmlText(a.match(/<span class="tl">([\s\S]*?)<\/span>\s*<\/div>/)![1].replace(/<\/(a|span)>\s*<(a|span)/g, "</$1> · <$2"));
-  return { meta, title, tl };
-});
-const talkList = [...src.matchAll(/<ul class="talk-list">([\s\S]*?)<\/ul>/g)].flatMap(([, ul]) =>
-  [...ul.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, li]) => {
-    const [body, date] = [...li.matchAll(/<span[^>]*>([\s\S]*?)<\/span>(?=<span|$)/g)].map((m) => htmlText(m[1]));
-    return { body, date };
-  }),
-);
-
-// Markdown body: everything after the HTML hero, minus raw HTML blocks.
+// Markdown body, minus raw HTML blocks (but keeping the <!-- pdf --> comments).
 const md = src
-  .replace(/<header[\s\S]*?<\/header>/, "")
-  .replace(/<div class="talks">[\s\S]*?\n<\/div>/, "")
-  .replace(/<ul class="talk-list">[\s\S]*?<\/ul>/, "")
-  .replace(/<div[^>]*>[\s\S]*?<\/div>/g, "")
-  .replace(/<p class="colophon">[\s\S]*?<\/p>/, "");
+  .replace(/<footer[\s\S]*?<\/footer>/, "")
+  .replace(/<div[^>]*>[\s\S]*?<\/div>/g, "");
+
+// The landing page shows the long, grouped bullets from the work region. The PDF
+// prefers a job's `<!-- pdf <location> ... -->` bullets, or its `<!-- pdf-line ... -->`
+// one-liner, and skips everything else in that job.
+const SECTION_TITLES: Record<string, string> = {
+  "work experience": "Work Experience",
+  "contract work": "Work Experience -- Contract",
+};
+const dateRange = (d: string) => d.replace(/Current/, "Present").replace(/ - /, " -- ");
 
 // ---------- emit LaTeX ----------
 const body: string[] = [];
 let inList = false; // inside \resumeItemListStart
 let inHeadings = false; // inside \resumeSubHeadingListStart
 let section = "";
-let hasHeading = false; // a ### seen in this section, so bullets nest under it
 const closeItems = () => inList && (body.push("\\resumeItemListEnd"), (inList = false));
 const closeHeadings = () => {
   closeItems();
@@ -115,56 +92,59 @@ const closeHeadings = () => {
 const openHeadings = () => inHeadings || (body.push("\\resumeSubHeadingListStart"), (inHeadings = true));
 const openItems = () => inList || (body.push("\\resumeItemListStart"), (inList = true));
 
-body.push("\\section{Profile}", `\\small{${inline(lede)}}`);
-
-for (const line of md.split("\n")) {
+const lines = md.split("\n");
+for (let i = 0; i < lines.length; i++) {
+  const line = lines[i];
   let m: RegExpMatchArray | null;
   if ((m = line.match(/^## (.+)/))) {
     closeHeadings();
     section = m[1].trim();
-    hasHeading = false;
-    body.push(`\\section{${inline(section)}}`);
-    if (/^speaking/i.test(m[1])) {
-      openHeadings();
-      for (const t of talks)
-        body.push(`\\resumeSubItem{\\textbf{${inline(t.title)}} --- ${inline(t.meta.replace(/^Upcoming/, "Upcoming · "))}. ${inline(t.tl)}}`);
-      for (const t of talkList) body.push(`\\resumeSubItem{${inline(t.body)} (${inline(t.date)})}`);
-    }
+    body.push(`\\section{${inline(SECTION_TITLES[section.toLowerCase()] ?? section)}}`);
   } else if ((m = line.match(/^### (.+)/))) {
     closeItems();
     openHeadings();
-    hasHeading = true;
-    const h = m[1].trim();
-    const job = h.match(/^(.+?) [-—] (.+?)(?: \(([^)]+)\))?$/);
-    if (job) {
-      const [, org, role, dates = ""] = job;
-      body.push(`\\resumeSubheading{${inline(org)}}{${inline(dates.replace(/ - /, " -- "))}}{${inline(role)}}{}`);
-    } else body.push(`\\resumeTitle{${inline(h)}}`);
-  } else if ((m = line.match(/^#### (.+)/))) {
-    closeItems();
-    body.push(`\\resumeGroup{${inline(m[1].replace(/\*\*/g, "").trim())}}`);
-  } else if ((m = line.match(/^- (.+)/))) {
-    const item = m[1].trim();
-    const tool = item.match(/^\*\*([^*]+)\*\* (.+)$/);
-    if (/^toolbox/i.test(section) && tool) {
-      openHeadings();
-      body.push(`\\resumeSubItem{\\textbf{${inline(tool[1])}:} ${inline(tool[2])}}`);
-    } else if (!hasHeading) {
-      openHeadings();
-      body.push(`\\resumeSubItem{${inline(item)}}`);
-    } else {
-      openHeadings();
-      openItems();
-      body.push(`\\resumeItem{${inline(item)}}`);
+    const job = m[1].trim().match(/^(.+?) [-—] (.+?)(?: \(([^)]+)\))?$/);
+    if (!job) throw new Error(`Unrecognised job heading: ${line}`);
+    const [, org, role, dates = ""] = job;
+
+    // This job's lines, up to the next heading.
+    let end = i + 1;
+    while (end < lines.length && !/^#{2,3} /.test(lines[end])) end++;
+    const chunk = lines.slice(i + 1, end);
+    i = end - 1;
+
+    const one = chunk.join("\n").match(/<!-- pdf-line (.+?) -->/);
+    if (one) {
+      const r = role.replace(/ \(Contract\)$/, "");
+      body.push(`\\resumeLine{\\textbf{${inline(org)}}, ${inline(r)}: ${inline(one[1])}}{${inline(dateRange(dates))}}`);
+      continue;
     }
+    const start = chunk.findIndex((l) => l.startsWith("<!-- pdf "));
+    if (start < 0) throw new Error(`No <!-- pdf --> block for "${org}" in resume.md`);
+    const location = chunk[start].slice("<!-- pdf ".length).trim();
+    body.push(`\\resumeSubheading{${inline(role)}}{${inline(dateRange(dates))}}{${inline(org)}}{${inline(location)}}`);
+    for (const l of chunk.slice(start + 1)) {
+      if (l.startsWith("-->")) break;
+      const item = l.match(/^- (.+)/);
+      if (item) openItems(), body.push(`\\resumeItem{${inline(item[1].trim())}}`);
+    }
+  } else if ((m = line.match(/^- (.+)/))) {
+    // Bulleted sections without jobs: "**Label** text" or "**Label:** text".
+    const item = m[1].trim();
+    const tool = /^toolbox/i.test(section) && item.match(/^\*\*([^*]+)\*\* (.+)$/);
+    openHeadings();
+    body.push(`\\resumeSubItem{${tool ? `\\textbf{${inline(tool[1])}:} ${inline(tool[2])}` : inline(item)}}`);
   }
 }
 closeHeadings();
 
+const email = links.find((l) => l.href.startsWith("mailto:"));
 const contact = [
   "Sydney, NSW",
-  ...links.map((l) => `\\href{${l.href}}{\\underline{${esc(l.text)}}}`),
-  "\\href{https://kndwin.dev}{\\underline{kndwin.dev}}",
+  ...(email ? [`\\href{${email.href}}{\\underline{${esc(email.text)}}}`] : []),
+  ...links.filter((l) => l !== email && !/linkedin/i.test(l.href)).map((l) => `\\href{${l.href}}{\\underline{${esc(l.text)}}}`),
+  "\\href{https://kndwin.dev}{\\underline{Website}}",
+  ...links.filter((l) => /linkedin/i.test(l.href)).map((l) => `\\href{${l.href}}{\\underline{${esc(l.text)}}}`),
 ].join(" $|$ ");
 
 const tex = String.raw`%-------------------------
@@ -192,7 +172,8 @@ const tex = String.raw`%-------------------------
 \addtolength{\evensidemargin}{-0.5in}
 \addtolength{\textwidth}{1in}
 \addtolength{\topmargin}{-0.6in}
-\addtolength{\textheight}{1.1in}
+\addtolength{\textheight}{0.9in}
+\setlength{\footskip}{24pt}
 
 \urlstyle{same}
 \raggedbottom
@@ -203,17 +184,21 @@ const tex = String.raw`%-------------------------
 
 \newcommand{\resumeItem}[1]{\item\small{#1\vspace{-2pt}}}
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
+  \vspace{1pt}\item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small #3} & \textit{\small #4} \\
     \end{tabular*}\vspace{-7pt}
 }
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-1pt}}
-\newcommand{\resumeTitle}[1]{\vspace{2pt}\item\textbf{#1}\vspace{-4pt}}
-\newcommand{\resumeGroup}[1]{\vspace{4pt}\item[]\hspace{-0.15in}\small\textit{#1}\vspace{-6pt}}
+\newcommand{\resumeLine}[2]{
+  \item\small
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      #1 & #2 \\
+    \end{tabular*}\vspace{-6pt}
+}
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.22in]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
